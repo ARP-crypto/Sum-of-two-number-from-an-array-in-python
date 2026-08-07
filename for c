@@ -1,0 +1,26 @@
+#include <stdio.h>
+
+int main() {
+    int size = 5;
+    
+    // Initialize two input arrays
+    int array1[] = {1, 2, 3, 4, 5};
+    int array2[] = {10, 20, 30, 40, 50};
+    
+    // Declare a result array to store the sum
+    int sumArray[size];
+    
+    // Loop through elements and add them element-by-element
+    for (int i = 0; i < size; i++) {
+        sumArray[i] = array1[i] + array2[i];
+    }
+    
+    // Print the final resulting array
+    printf("Resulting Array: ");
+    for (int i = 0; i < size; i++) {
+        printf("%d ", sumArray[i]);
+    }
+    printf("\n");
+    
+    return 0;
+}
