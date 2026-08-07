@@ -1,0 +1,48 @@
+#include <iostream>
+#include <vector>
+
+int main() {
+    int size;
+
+    // 1. Get the size of the arrays from the user
+    std::cout << "Enter the number of elements for the arrays: ";
+    std::cin >> size;
+
+    if (size <= 0) {
+        std::cout << "Invalid array size." << std::endl;
+        return 1;
+    }
+
+    // Using std::vector handles dynamic sizing safely in standard C++
+    std::vector<int> array1(size);
+    std::vector<int> array2(size);
+    std::vector<int> sumArray(size);
+
+    // 2. Input elements for the first array
+    std::cout << "\nEnter " << size << " elements for the First Array:\n";
+    for (int i = 0; i < size; i++) {
+        std::cout << "Element " << i + 1 << ": ";
+        std::cin >> array1[i];
+    }
+
+    // 3. Input elements for the second array
+    std::cout << "\nEnter " << size << " elements for the Second Array:\n";
+    for (int i = 0; i < size; i++) {
+        std::cout << "Element " << i + 1 << ": ";
+        std::cin >> array2[i];
+    }
+
+    // 4. Calculate the element-wise sum
+    for (int i = 0; i < size; i++) {
+        sumArray[i] = array1[i] + array2[i];
+    }
+
+    // 5. Display the resultant sum array
+    std::cout << "\nThe Resultant Sum Array is:\n";
+    for (int i = 0; i < size; i++) {
+        std::cout << sumArray[i] << " ";
+    }
+    std::cout << std::endl;
+
+    return 0;
+}
