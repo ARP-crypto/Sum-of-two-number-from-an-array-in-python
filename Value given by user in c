@@ -1,0 +1,45 @@
+#include <stdio.h>
+
+int main() {
+    int size;
+
+    // 1. Get the size of the arrays from the user
+    printf("Enter the number of elements for the arrays: ");
+    if (scanf("%d", &size) != 1 || size <= 0) {
+        printf("Invalid array size.\n");
+        return 1;
+    }
+
+    // Declare the arrays with the user-specified size
+    int array1[size];
+    int array2[size];
+    int sumArray[size];
+
+    // 2. Input elements for the first array
+    printf("\nEnter %d elements for the First Array:\n", size);
+    for (int i = 0; i < size; i++) {
+        printf("Element %d: ", i + 1);
+        scanf("%d", &array1[i]);
+    }
+
+    // 3. Input elements for the second array
+    printf("\nEnter %d elements for the Second Array:\n", size);
+    for (int i = 0; i < size; i++) {
+        printf("Element %d: ", i + 1);
+        scanf("%d", &array2[i]);
+    }
+
+    // 4. Calculate the element-wise sum
+    for (int i = 0; i < size; i++) {
+        sumArray[i] = array1[i] + array2[i];
+    }
+
+    // 5. Display the resultant sum array
+    printf("\nThe Resultant Sum Array is:\n");
+    for (int i = 0; i < size; i++) {
+        printf("%d ", sumArray[i]);
+    }
+    printf("\n");
+
+    return 0;
+}
